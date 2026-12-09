@@ -1,0 +1,15 @@
+# VS Code
+.vscode/
+
+# Maven
+target/
+
+# Java
+*.class
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
