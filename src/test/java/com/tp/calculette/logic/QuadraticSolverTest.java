@@ -31,7 +31,7 @@ class QuadraticSolverTest {
 
         String resultat = QuadraticSolver.resoudre(1, 0, 1);
 
-        assertTrue(resultat.contains("Pas de solution réelle"));
+        assertTrue(resultat.contains("Il n'y a pas de solution réelle"));
     }
 
     @Test
