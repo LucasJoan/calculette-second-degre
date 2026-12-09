@@ -4,6 +4,7 @@ import java.util.Locale;
 
 public class QuadraticSolver {
 
+    // Méthode permettant de résoudre une équation du second degré.
     public static String resoudre(int a, int b, int c) {
 
         if (a == 0) {
