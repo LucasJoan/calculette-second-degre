@@ -5,30 +5,26 @@ import java.util.Locale;
 public class QuadraticSolver {
 
     public static String resoudre(int a, int b, int c) {
-        if (a==0){
+
+        if (a == 0) {
             throw new IllegalArgumentException(
-                "Le coefficient a doit être différent de zero");
+                    "Le coefficient a doit être différent de zéro."
+            );
         }
 
-        BigInteger A = BigInteger.valueOf(a);
-        BigInteger B = BigInteger.valueOf(b);
-        BigInteger C = BigInteger.valueOf(c);
+        // Utilisation de long au lieu de int pour réduire le risque de dépassement de capacité
+        // lors du calcul du discriminant
+        // et au lieu de BigInteger si on n'est pas à l'aise avec l'utilisation de signum()
+        long delta = (long) b * b - 4L * a * c;
 
-        BigInteger delta = B.multiply(B)
-            .subtract(
-                BigInteger.valueOf(4).multiply(A).multiply(C)
-
-            );
-
-        if (delta.signum() < 0) {
+        if (delta < 0) {
             return "Δ = " + delta
                     + "\nPas de solution réelle.";
         }
 
-        double racineDelta = Math.sqrt(delta.doubleValue());
+        double racineDelta = Math.sqrt(delta);
 
-        if (delta.signum() == 0) {
-
+        if (delta == 0) {
             double x = -((double) b) / (2.0 * a);
 
             return "Δ = 0"
@@ -43,8 +39,8 @@ public class QuadraticSolver {
                 + "\nDeux solutions réelles distinctes :"
                 + "\nx1 = " + formater(x1)
                 + "\nx2 = " + formater(x2);
-        
     }
+
 
      private static String formater(double valeur) {
 
